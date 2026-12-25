@@ -63,6 +63,24 @@ ISR_NOERR 31
     %assign i i+1
 %endrep
 
+%assign i 48
+%rep 80
+    ISR_NOERR i
+    %assign i i+1
+%endrep
+
+%assign i 128
+%rep 1
+    ISR_NOERR i
+    %assign i i+1
+%endrep
+
+%assign i 129
+%rep 127
+    ISR_NOERR i
+    %assign i i+1
+%endrep
+
 ; Rutina común.
 isr_common_stub:
     pusha
@@ -71,6 +89,9 @@ isr_common_stub:
     push esp
     call interrupt_handler
     add esp, 4
+
+    ; El handler puede seleccionar otro marco, ubicado en otra pila.
+    mov esp, eax
 
     popa
 
@@ -83,7 +104,7 @@ align 4
 
 isr_stub_table:
 %assign i 0
-%rep 48
+%rep 256
     dd isr%+i
     %assign i i+1
 %endrep

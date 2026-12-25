@@ -24,6 +24,7 @@ extern kernel_main
 _start:
     cli
     mov esp, stack_top
+    push ebx
     call kernel_main
 
 .hang:
