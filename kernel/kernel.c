@@ -1,5 +1,6 @@
 
 #include <stdint.h>
+#include "interrupts.h"
 
 /* =========================================
    NOVA OS - VGA TERMINAL
@@ -280,7 +281,7 @@ static void shell_execute(const char* command)
         terminal_write("Developed with C and Assembly.\n\n");
     }
     else if (string_equal(command, "version")) {
-        terminal_write("\nNOVA OS version 0.2\n");
+        terminal_write("\nNOVA OS version 0.3\n");
         terminal_write("Kernel architecture: x86 (32-bit)\n\n");
     }
     else if (
@@ -360,10 +361,13 @@ void kernel_main(void)
     terminal_clear();
 
     terminal_write("================================\n");
-    terminal_write("          NOVA OS 0.2\n");
+    terminal_write("          NOVA OS 0.3\n");
     terminal_write("================================\n\n");
 
-    terminal_write("NOVA Kernel initialized.\n");
+    interrupts_init();
+    terminal_write("NOVA Kernel initialized.\n");    terminal_write("IDT initialized.\n");
+    terminal_write("PIC initialized.\n");
+    terminal_write("PIT timer: 100 Hz.\n");
     terminal_write("PS/2 keyboard driver ready.\n");
     terminal_write("NOVA Shell loaded.\n\n");
 
