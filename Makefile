@@ -26,7 +26,7 @@ build/gdt.o: kernel/gdt.asm kernel/gdt.c kernel/gdt.h | build
 build/pmm.o: memory/pmm.c memory/pmm.h | build
 	$(CC) $(CFLAGS) -I memory -c $< -o $@
 
-build/paging.o: memory/paging.c memory/paging.h | build
+build/paging.o: memory/paging.c memory/paging.h memory/pmm.h | build
 	$(CC) $(CFLAGS) -I memory -c $< -o $@
 
 build/heap.o: memory/heap.c memory/heap.h | build
@@ -75,7 +75,11 @@ build/nova-os.iso: build/kernel.elf
 run: build/nova-os.iso
 	qemu-system-i386 -accel tcg -m 512M -cdrom build/nova-os.iso -boot order=d
 
+test-pmm:
+	$(CC) -std=gnu11 -O2 -Wall -Wextra -fno-predictive-commoning -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast -DNOVA_PMM_HOST_TEST -no-pie -I memory tests/pmm_test.c memory/pmm.c -o /tmp/nova-pmm-test
+	/tmp/nova-pmm-test
+
 clean:
 	rm -rf build
 
-.PHONY: all run clean
+.PHONY: all run test-pmm clean

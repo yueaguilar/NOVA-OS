@@ -11,5 +11,8 @@ void pmm_free_frame(uint32_t address);
 uint32_t pmm_total_bytes(void);
 uint32_t pmm_used_bytes(void);
 uint32_t pmm_free_bytes(void);
+int pmm_frame_is_managed(uint32_t address);
+int pmm_frame_is_allocated(uint32_t address);
+int pmm_frame_is_reserved(uint32_t address);
 
 #endif

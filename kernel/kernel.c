@@ -500,7 +500,17 @@ void kernel_main(uint32_t multiboot_info_address)
     pmm_init(multiboot_info_address);
     serial_write("NOVA: PMM ready\n");
     paging_init();
-    serial_write("NOVA: paging ready\n");
+    int paging_test = paging_self_test();
+    if (paging_test == PAGING_SELF_TEST_OK) serial_write("NOVA: paging self-test passed\n");
+    else if (paging_test == 2) serial_write("NOVA: paging self-test failed argument checks\n");
+    else if (paging_test == 3) serial_write("NOVA: paging self-test failed PMM allocation\n");
+    else if (paging_test == 4) serial_write("NOVA: paging self-test frame outside identity map\n");
+    else if (paging_test == 5) serial_write("NOVA: paging self-test mapping rejected\n");
+    else if (paging_test == 6) serial_write("NOVA: paging self-test alias mismatch\n");
+    else if (paging_test == 7) serial_write("NOVA: paging self-test unmap rejected\n");
+    else if (paging_test == 8) serial_write("NOVA: paging self-test unmap remained present\n");
+    else if (paging_test == 9) serial_write("NOVA: paging self-test restore rejected\n");
+    else serial_write("NOVA: paging self-test initial mapping missing\n");
     heap_init();
     serial_write("NOVA: heap ready\n");
     gdt_init();
